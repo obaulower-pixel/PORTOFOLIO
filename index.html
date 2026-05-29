@@ -1,0 +1,832 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portfolio — buatan gabutku</title>
+
+    <!-- Google Fonts: Modern luxury sans-serif combination -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+
+    <!-- GSAP Animation Library -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+
+    <!-- Lenis Smooth Scroll -->
+    <script src="https://unpkg.com/lenis@1.1.13/dist/lenis.min.js"></script>
+
+    <!-- CSS Files -->
+    <link rel="stylesheet" href="./css/style.css">
+    <link rel="stylesheet" href="./css/animations.css">
+    <link rel="stylesheet" href="./css/responsive.css">
+</head>
+<body>
+
+    <!-- ═══════════════════════════════════════════════ -->
+    <!-- CINEMATIC INTRO OVERLAY -->
+    <!-- ═══════════════════════════════════════════════ -->
+    <!-- This is the first thing visitors see. -->
+    <!-- To change background video: replace src="./video.mp4" below -->
+    <!-- To change audio: see audio.js file, path is set there -->
+    <!-- ═══════════════════════════════════════════════ -->
+
+    <div id="intro-overlay" class="intro-overlay">
+        <!-- Cinematic Video Background -->
+        <!-- ═══ CARA GANTI VIDEO BACKGROUND ═══ -->
+        <!-- 1. Taruh file video di folder yang sama dengan index.html -->
+        <!-- 2. Ganti src="./video.mp4" di bawah dengan nama file video kamu -->
+        <!-- 3. Format support: MP4 (H.264), WebM -->
+        <!-- 4. Contoh: src="./my-intro-video.mp4" -->
+        <video id="intro-video" class="intro-video" autoplay muted loop playsinline>
+            <source src="./video.mp4" type="video/mp4">
+            <!-- Fallback: browser tidak support video tag -->
+        </video>
+
+        <!-- Dark transparent overlay for cinematic mood -->
+        <div class="intro-overlay-dark"></div>
+
+        <!-- Soft blur overlay for depth -->
+        <div class="intro-overlay-blur"></div>
+
+        <!-- Ambient fog effect (CSS animated) -->
+        <div class="intro-fog"></div>
+
+        <!-- Floating particles container -->
+        <div id="intro-particles" class="intro-particles"></div>
+
+        <!-- Moving subtle light -->
+        <div class="intro-ambient-light"></div>
+
+        <!-- Center Content -->
+        <div class="intro-content">
+            <h1 class="intro-title">Selamat datang</h1>
+            <p class="intro-subtitle">sebuah website portofolio yanh sederhana</p>
+
+            <!-- ENTER EXPERIENCE Button -->
+            <!-- Tombol utama untuk masuk ke website -->
+            <button id="enter-btn" class="enter-btn">
+                <span class="enter-btn-text">MASUK</span>
+                <span class="enter-btn-reflection"></span>
+            </button>
+        </div>
+    </div>
+    </div>
+
+    <!-- ═══════════════════════════════════════════════ -->
+    <!-- NAVIGATION -->
+    <!-- ═══════════════════════════════════════════════ -->
+    <!-- Navbar floating dengan glassmorphism effect -->
+    <!-- ═══════════════════════════════════════════════ -->
+
+    <nav id="navbar" class="navbar">
+        <div class="nav-container">
+            <a href="#hero" class="nav-logo">FATAH PORTOFOLIO</a>
+
+            <ul class="nav-menu" id="nav-menu">
+                <li><a href="#hero" class="nav-link active" data-section="hero">Home</a></li>
+                <li><a href="#about" class="nav-link" data-section="about">About</a></li>
+                <li><a href="#skills" class="nav-link" data-section="skills">Skills</a></li>
+                <li><a href="#portfolio" class="nav-link" data-section="portfolio">Work</a></li>
+                <li><a href="#gallery" class="nav-link" data-section="gallery">Gallery</a></li>
+                <li><a href="#experience" class="nav-link" data-section="experience">Journey</a></li>
+                <li><a href="#contact" class="nav-link" data-section="contact">Contact</a></li>
+            </ul>
+
+            <!-- Hamburger Menu untuk Mobile -->
+            <button class="nav-hamburger" id="nav-hamburger" aria-label="Menu">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+        </div>
+
+        <!-- Active indicator line -->
+        <div class="nav-indicator"></div>
+    </nav>
+
+    <!-- ═══════════════════════════════════════════════ -->
+    <!-- MAIN CONTENT -->
+    <!-- ═══════════════════════════════════════════════ -->
+    <main id="main-content" class="main-content">
+
+        <!-- ═══════════════════════════════════════════════ -->
+        <!-- HERO SECTION -->
+        <!-- ═══════════════════════════════════════════════ -->
+        <!-- Section utama fullscreen cinematic -->
+        <!-- Ganti foto profile: ubah src="./profile.png" di bawah -->
+        <!-- ═══════════════════════════════════════════════ -->
+
+        <section id="hero" class="hero">
+            <!-- Background ambient elements -->
+            <div class="hero-bg-lights">
+                <div class="hero-light hero-light-1"></div>
+                <div class="hero-light hero-light-2"></div>
+                <div class="hero-light hero-light-3"></div>
+            </div>
+
+            <!-- Floating particles -->
+            <div id="hero-particles" class="hero-particles"></div>
+
+            <div class="hero-container">
+                <div class="hero-visual">
+                    <!-- Profile Image -->
+                    <!-- CARA GANTI FOTO PROFILE: Ubah src di bawah ini -->
+                    <!-- Contoh: src="./my-photo.jpg" -->
+                    <div class="hero-image-wrapper">
+                        <div class="hero-image-frame">
+                            <img src="FATAH1.jpg" alt="Profile" class="hero-image" id="hero-image">
+                        </div>
+                        <!-- Dynamic lighting behind image -->
+                        <div class="hero-image-glow"></div>
+                    </div>
+                </div>
+
+                <div class="hero-text">
+                    <p class="hero-greeting">Hello, I'm</p>
+                    <h1 class="hero-name">
+                        <span class="hero-name-line">Muhit abdu al fatah</span>
+                    </h1>
+                    <!-- Typing subtitle animation -->
+                    <div class="hero-typing-wrapper">
+                        <span class="hero-typing" id="hero-typing"></span>
+                        <span class="hero-cursor">|</span>
+                    </div>
+                    <p class="hero-description">
+                        Saya adalah seseorang yang terus berusaha menjadi lebih baik setiap harinya. Memiliki ketertarikan besar terhadap dunia digital, saya terus mengeksplorasi teknologi, desain, dan pengembangan kreatif melalui proses belajar secara otodidak dan eksperimen tanpa henti.
+                    </p>
+                    <div class="hero-cta">
+                        <a href="#portfolio" class="hero-btn hero-btn-primary">View My Work</a>
+                        <a href="#contact" class="hero-btn hero-btn-secondary">Get In Touch</a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Scroll indicator -->
+            <div class="scroll-indicator">
+                <div class="scroll-mouse">
+                    <div class="scroll-wheel"></div>
+                </div>
+                <span class="scroll-text">Scroll to explore</span>
+            </div>
+        </section>
+
+        <!-- ═══════════════════════════════════════════════ -->
+        <!-- ABOUT SECTION -->
+        <!-- ═══════════════════════════════════════════════ -->
+        <section id="about" class="about">
+            <div class="section-header">
+                <span class="section-label">About Me</span>
+                <h2 class="section-title">Detail?</h2>
+            </div>
+
+            <div class="about-container">
+                <div class="about-visual">
+                    <!-- Animated image frame with moving lines -->
+                    <div class="about-frame">
+                        <!-- CARA GANTI FOTO ABOUT: Ubah src di bawah -->
+                        <img src="FATAH.jpg" alt="About" class="about-image">
+                        <div class="about-frame-line about-frame-line-top"></div>
+                        <div class="about-frame-line about-frame-line-right"></div>
+                        <div class="about-frame-line about-frame-line-bottom"></div>
+                        <div class="about-frame-line about-frame-line-left"></div>
+                    </div>
+                    <div class="about-glow"></div>
+                </div>
+
+                <div class="about-content">
+                    <h3 class="about-heading">REMAJA YANG INGIN BELAJAR LEBIH JAUH DIDUNIA DIGITAL</h3>
+                    <p class="about-text">
+                        Dunia digital menjadi tempat dimana saya menemukan banyak hal baru — mulai dari teknologi, desain, coding, hingga bagaimana sebuah ide sederhana bisa berubah menjadi pengalaman yang bermakna. Semua saya pelajari secara perlahan melalui proses otodidak, eksplorasi tanpa henti, dan pengalaman yang terus membentuk cara berpikir saya.
+                    </p>
+                    <p class="about-text">
+                        Bagi saya, berkembang bukan tentang menjadi lebih hebat dari orang lain, tetapi tentang menjadi versi yang lebih baik dari diri sendiri setiap harinya. Setiap kesalahan menjadi pelajaran, setiap tantangan menjadi proses pendewasaan, dan setiap langkah kecil tetap memiliki arti besar dalam perjalanan ini.
+                    </p>
+
+                    <div class="about-stats">
+                        <div class="about-stat">
+                            <span class="about-stat-number" data-count="5">0</span>
+                            <span class="about-stat-label">Projects Completed</span>
+                        </div>
+                        <div class="about-stat">
+                            <span class="about-stat-number" data-count="16">0</span>
+                            <span class="about-stat-label"> Tahun</span>
+                        </div>
+                        <div class="about-stat">
+                            <span class="about-stat-number" data-count="10">0</span>
+                            <span class="about-stat-label"> kelas (SMA)</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ═══════════════════════════════════════════════ -->
+        <!-- SKILLS SECTION -->
+        <!-- ═══════════════════════════════════════════════ -->
+        <section id="skills" class="skills">
+            <div class="section-header">
+                <span class="section-label">dalam proses belajar</span>
+                <h2 class="section-title">Skills & Tools</h2>
+            </div>
+
+            <div class="skills-grid">
+                <!-- Skill Card 1 -->
+                <div class="skill-card" data-skill="Frontend">
+                    <div class="skill-card-inner">
+                        <div class="skill-icon">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2">
+                                <polyline points="16 18 22 12 16 6"/>
+                                <polyline points="8 6 2 12 8 18"/>
+                            </svg>
+                        </div>
+                        <h3 class="skill-name">Frontend Development</h3>
+                        <p class="skill-desc">React, Vue, Next.js, GSAP, Three.js</p>
+                        <div class="skill-progress">
+                            <div class="skill-progress-bar" data-progress="95"></div>
+                        </div>
+                    </div>
+                    <div class="skill-card-glow"></div>
+                </div>
+
+                <!-- Skill Card 2 -->
+                <div class="skill-card" data-skill="UI/UX">
+                    <div class="skill-card-inner">
+                        <div class="skill-icon">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2">
+                                <path d="M12 19l7-7 3 3-7 7-3-3z"/>
+                                <path d="M18 13l-1.5-7.5L2 2l3.5 14.5L13 18l5-5z"/>
+                                <path d="M2 2l7.586 7.586"/>
+                                <circle cx="11" cy="11" r="2"/>
+                            </svg>
+                        </div>
+                        <h3 class="skill-name">UI/UX Design</h3>
+                        <p class="skill-desc">Figma, Adobe XD, Prototyping, User Research</p>
+                        <div class="skill-progress">
+                            <div class="skill-progress-bar" data-progress="90"></div>
+                        </div>
+                    </div>
+                    <div class="skill-card-glow"></div>
+                </div>
+
+                <!-- Skill Card 3 -->
+                <div class="skill-card" data-skill="Animation">
+                    <div class="skill-card-inner">
+                        <div class="skill-icon">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2">
+                                <polygon points="5 3 19 12 5 21 5 3"/>
+                            </svg>
+                        </div>
+                        <h3 class="skill-name">Motion Design</h3>
+                        <p class="skill-desc">GSAP, Framer Motion, After Effects, Lottie</p>
+                        <div class="skill-progress">
+                            <div class="skill-progress-bar" data-progress="92"></div>
+                        </div>
+                    </div>
+                    <div class="skill-card-glow"></div>
+                </div>
+
+                <!-- Skill Card 4 -->
+                <div class="skill-card" data-skill="Backend">
+                    <div class="skill-card-inner">
+                        <div class="skill-icon">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2">
+                                <rect x="2" y="2" width="20" height="8" rx="2" ry="2"/>
+                                <rect x="2" y="14" width="20" height="8" rx="2" ry="2"/>
+                                <line x1="6" y1="6" x2="6.01" y2="6"/>
+                                <line x1="6" y1="18" x2="6.01" y2="18"/>
+                            </svg>
+                        </div>
+                        <h3 class="skill-name">Backend Systems</h3>
+                        <p class="skill-desc">Node.js, Python, PostgreSQL, AWS</p>
+                        <div class="skill-progress">
+                            <div class="skill-progress-bar" data-progress="85"></div>
+                        </div>
+                    </div>
+                    <div class="skill-card-glow"></div>
+                </div>
+
+                <!-- Skill Card 5 -->
+                <div class="skill-card" data-skill="3D">
+                    <div class="skill-card-inner">
+                        <div class="skill-icon">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2">
+                                <path d="M21 16V8a2 2 0 00-1-1.73l-7-4a2 2 0 00-2 0l-7 4A2 2 0 003 8v8a2 2 0 001 1.73l7 4a2 2 0 002 0l7-4A2 2 0 0021 16z"/>
+                                <polyline points="3.27 6.96 12 12.01 20.73 6.96"/>
+                                <line x1="12" y1="22.08" x2="12" y2="12"/>
+                            </svg>
+                        </div>
+                        <h3 class="skill-name">3D & WebGL</h3>
+                        <p class="skill-desc">Three.js, Blender, GLSL Shaders, WebGL</p>
+                        <div class="skill-progress">
+                            <div class="skill-progress-bar" data-progress="80"></div>
+                        </div>
+                    </div>
+                    <div class="skill-card-glow"></div>
+                </div>
+
+                <!-- Skill Card 6 -->
+                <div class="skill-card" data-skill="Creative">
+                    <div class="skill-card-inner">
+                        <div class="skill-icon">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2">
+                                <circle cx="12" cy="12" r="10"/>
+                                <line x1="2" y1="12" x2="22" y2="12"/>
+                                <path d="M12 2a15.3 15.3 0 014 10 15.3 15.3 0 01-4 10 15.3 15.3 0 01-4-10 15.3 15.3 0 014-10z"/>
+                            </svg>
+                        </div>
+                        <h3 class="skill-name">Creative Direction</h3>
+                        <p class="skill-desc">Brand Strategy, Art Direction, Storytelling</p>
+                        <div class="skill-progress">
+                            <div class="skill-progress-bar" data-progress="88"></div>
+                        </div>
+                    </div>
+                    <div class="skill-card-glow"></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ═══════════════════════════════════════════════ -->
+        <!-- PORTFOLIO SECTION -->
+        <!-- ═══════════════════════════════════════════════ -->
+        <!-- Project cards dengan cinematic hover -->
+        <!-- Ganti preview project: ubah src gambar di setiap card -->
+        <!-- ═══════════════════════════════════════════════ -->
+
+        <section id="portfolio" class="portfolio">
+            <div class="section-header">
+                <span class="section-label">Selected Works</span>
+                <h2 class="section-title">Portfolio</h2>
+            </div>
+
+            <div class="portfolio-grid">
+                <!-- ═══ CARA GANTI PREVIEW PROJECT 1 ═══ -->
+                <!-- 1. Ganti src="./project1.jpg" dengan nama file preview kamu -->
+                <!-- 2. Format: JPG, PNG, WEBP -->
+                <!-- 3. Ukuran ideal: 800x1000px -->
+                <!-- 4. Contoh: src="./project-brand-luxury.jpg" -->
+                <div class="portfolio-card" data-project="1">
+                    <div class="portfolio-card-image">
+                        <img src="toko.jpg" alt="Project 1" loading="lazy">
+                        <div class="portfolio-card-reflection"></div>
+                    </div>
+                    <div class="portfolio-card-content">
+                        <span class="portfolio-card-category">toko game</span>
+                        <h3 class="portfolio-card-title">website toko game pertamaku</h3>
+                        <p class="portfolio-card-desc">dan database yang tersimpan sesuai keamanan yang sederhana</p>
+                    </div>
+                    <div class="portfolio-card-overlay">
+                        <span class="portfolio-card-view">View Project</span>
+                    </div>
+                </div>
+
+                <!-- ═══ CARA GANTI PREVIEW PROJECT 2 ═══ -->
+                <!-- Ganti src="./project2.jpg" di bawah dengan file preview kamu -->
+                <div class="portfolio-card" data-project="2">
+                    <div class="portfolio-card-image">
+                        <img src="kasir.jpg" alt="Project 2" loading="lazy">
+                        <div class="portfolio-card-reflection"></div>
+                    </div>
+                    <div class="portfolio-card-content">
+                        <span class="portfolio-card-category">apk kasir</span>
+                        <h3 class="portfolio-card-title">sebuah aplikasi yang digunakan untuk kasir</h3>
+                        <p class="portfolio-card-desc">real time penggunaan</p>
+                    </div>
+                    <div class="portfolio-card-overlay">
+                        <span class="portfolio-card-view">View Project</span>
+                    </div>
+                </div>
+
+                <!-- ═══ CARA GANTI PREVIEW PROJECT 3 ═══ -->
+                <!-- Ganti src="./project3.jpg" di bawah dengan file preview kamu -->
+                <div class="portfolio-card" data-project="3">
+                    <div class="portfolio-card-image">
+                        <img src="playstore.jpg" alt="Project 3" loading="lazy">
+                        <div class="portfolio-card-reflection"></div>
+                    </div>
+                    <div class="portfolio-card-content">
+                        <span class="portfolio-card-category">apk mirip happymod</span>
+                        <h3 class="portfolio-card-title">apk untuk cheat game</h3>
+                        <p class="portfolio-card-desc">digunakan untuk mencari game yang sudah di rubah atau di jailbreak</p>
+                    </div>
+                    <div class="portfolio-card-overlay">
+                        <span class="portfolio-card-view">View Project</span>
+                    </div>
+                </div>
+
+                <!-- ═══ CARA GANTI PREVIEW PROJECT 4 ═══ -->
+                <!-- Ganti src="./project4.jpg" di bawah dengan file preview kamu -->
+                <div class="portfolio-card" data-project="4">
+                    <div class="portfolio-card-image">
+                        <img src="porto.jpg" alt="Project 4" loading="lazy">
+                        <div class="portfolio-card-reflection"></div>
+                    </div>
+                    <div class="portfolio-card-content">
+                        <span class="portfolio-card-category">portofolio</span>
+                        <h3 class="portfolio-card-title">web perkenalan</h3>
+                        <p class="portfolio-card-desc">untuk memperkenalkan diriku serta menaruh hal menarik</p>
+                    </div>
+                    <div class="portfolio-card-overlay">
+                        <span class="portfolio-card-view">View Project</span>
+                    </div>
+                </div>
+
+                <!-- ═══ CARA GANTI PREVIEW PROJECT 5 ═══ -->
+                <!-- Ganti src="./project5.jpg" di bawah dengan file preview kamu -->
+                <div class="portfolio-card" data-project="5">
+                    <div class="portfolio-card-image">
+                        <img src="game.jpg" alt="Project 5" loading="lazy">
+                        <div class="portfolio-card-reflection"></div>
+                    </div>
+                    <div class="portfolio-card-content">
+                        <span class="portfolio-card-category">game</span>
+                        <h3 class="portfolio-card-title">knight sword game offline</h3>
+                        <p class="portfolio-card-desc">game pertama yang kubuat walaupun masih 2d wkwk</p>
+                    </div>
+                    <div class="portfolio-card-overlay">
+                        <span class="portfolio-card-view">View Project</span>
+                    </div>
+                </div>
+
+                <!-- ═══ CARA GANTI PREVIEW PROJECT 6 ═══ -->
+                <!-- Ganti src="./project6.jpg" di bawah dengan file preview kamu -->
+                <div class="portfolio-card" data-project="6">
+                    <div class="portfolio-card-image">
+                        <img src="PUBLIC.jpg" alt="Project 6" loading="lazy">
+                        <div class="portfolio-card-reflection"></div>
+                    </div>
+                    <div class="portfolio-card-content">
+                        <span class="portfolio-card-category">portofolio saat ini</span>
+                        <h3 class="portfolio-card-title">penuh effeck</h3>
+                        <p class="portfolio-card-desc">kubuat karena gabut🗿</p>
+                    </div>
+                    <div class="portfolio-card-overlay">
+                        <span class="portfolio-card-view">View Project</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Portfolio Modal (Fullscreen) -->
+        <div id="portfolio-modal" class="portfolio-modal">
+            <div class="portfolio-modal-backdrop"></div>
+            <button class="portfolio-modal-close" aria-label="Close">&times;</button>
+            <div class="portfolio-modal-content">
+                <div class="portfolio-modal-slider">
+                    <img src="" alt="Project Preview" id="modal-image">
+                </div>
+                <div class="portfolio-modal-info">
+                    <h3 id="modal-title">Project Title</h3>
+                    <p id="modal-desc">Project description goes here.</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- ═══════════════════════════════════════════════ -->
+        <!-- GALLERY SECTION -->
+        <!-- ═══════════════════════════════════════════════ -->
+        <!-- Gallery foto dengan parallax dan cinematic hover -->
+        <!-- Ganti foto gallery: ubah src di setiap item -->
+        <!-- ═══════════════════════════════════════════════ -->
+
+        <section id="gallery" class="gallery">
+            <div class="section-header">
+                <span class="section-label">kelulusan</span>
+                <h2 class="section-title">Gallery</h2>
+            </div>
+
+            <div class="gallery-grid">
+                <!-- ═══ CARA GANTI FOTO GALLERY 1 ═══ -->
+                <!-- 1. Ganti src="./gallery1.jpg" dengan nama file foto kamu -->
+                <!-- 2. Format: JPG, PNG, WEBP -->
+                <!-- 3. Ukuran ideal: 800x600px atau lebih besar -->
+                <!-- 4. Contoh: src="./galeri-1.jpg" -->
+                <div class="gallery-item gallery-item-large" data-parallax="1.2">
+                    <div class="gallery-item-inner">
+                        <img src="1.jpg" alt="Gallery 1" loading="lazy">
+                        <div class="gallery-item-reflection"></div>
+                    </div>
+                </div>
+
+                <!-- ═══ CARA GANTI FOTO GALLERY 2 ═══ -->
+                <!-- Ganti src="./gallery2.jpg" di bawah dengan file foto kamu -->
+                <div class="gallery-item" data-parallax="0.8">
+                    <div class="gallery-item-inner">
+                        <img src="2.jpg" alt="Gallery 2" loading="lazy">
+                        <div class="gallery-item-reflection"></div>
+                    </div>
+                </div>
+
+                <!-- ═══ CARA GANTI FOTO GALLERY 3 ═══ -->
+                <!-- Ganti src="./gallery3.jpg" di bawah dengan file foto kamu -->
+                <div class="gallery-item" data-parallax="1.0">
+                    <div class="gallery-item-inner">
+                        <img src="3.jpg" alt="Gallery 3" loading="lazy">
+                        <div class="gallery-item-reflection"></div>
+                    </div>
+                </div>
+
+                <!-- ═══ CARA GANTI FOTO GALLERY 4 ═══ -->
+                <!-- Ganti src="./gallery4.jpg" di bawah dengan file foto kamu -->
+                <div class="gallery-item gallery-item-wide" data-parallax="0.9">
+                    <div class="gallery-item-inner">
+                        <img src="4.jpg" alt="Gallery 4" loading="lazy">
+                        <div class="gallery-item-reflection"></div>
+                    </div>
+                </div>
+
+                <!-- ═══ CARA GANTI FOTO GALLERY 5 ═══ -->
+                <!-- Ganti src="./gallery5.jpg" di bawah dengan file foto kamu -->
+                <div class="gallery-item" data-parallax="1.1">
+                    <div class="gallery-item-inner">
+                        <img src="5.jpg" alt="Gallery 5" loading="lazy">
+                        <div class="gallery-item-reflection"></div>
+                    </div>
+                </div>
+
+                <!-- ═══ CARA GANTI FOTO GALLERY 6 ═══ -->
+                <!-- Ganti src="./gallery6.jpg" di bawah dengan file foto kamu -->
+                <div class="gallery-item gallery-item-tall" data-parallax="1.3">
+                    <div class="gallery-item-inner">
+                        <img src="6.jpg" alt="Gallery 6" loading="lazy">
+                        <div class="gallery-item-reflection"></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ═══════════════════════════════════════════════ -->
+        <!-- INTERACTIVE HANGING PHOTOS -->
+        <!-- ═══════════════════════════════════════════════ -->
+        <!-- Foto tergantung dengan physics realistic -->
+        <!-- Bisa ditarik, digeser, berayun secara natural -->
+        <!-- ═══════════════════════════════════════════════ -->
+
+        <section id="hanging-photos" class="hanging-photos">
+            <div class="section-header">
+                <span class="section-label">Interactive</span>
+                <h2 class="section-title">perpisahan mts</h2>
+                <p class="section-subtitle">foto bersama bu guru hajjah</p>
+            </div>
+
+            <div class="hanging-container" id="hanging-container">
+                <!-- ═══ CARA GANTI FOTO HANGING 1 ═══ -->
+                <!-- 1. Ganti src="./hang1.jpg" dengan nama file foto kamu -->
+                <!-- 2. Format: JPG, PNG -->
+                <!-- 3. Ukuran ideal: 300x400px, portrait -->
+                <!-- 4. Contoh: src="./foto-hanging-1.jpg" -->
+                <div class="hanging-photo" data-photo="1" style="left: 10%; top: 15%;">
+                    <div class="hanging-rope"></div>
+                    <div class="hanging-frame">
+                        <img src="f1.png" alt="Memory 1" draggable="false">
+                    </div>
+                    <div class="hanging-shadow"></div>
+                </div>
+
+                <!-- ═══ CARA GANTI FOTO HANGING 2 ═══ -->
+                <!-- Ganti src="./hang2.jpg" di bawah dengan file foto kamu -->
+                <div class="hanging-photo" data-photo="2" style="left: 35%; top: 10%;">
+                    <div class="hanging-rope"></div>
+                    <div class="hanging-frame">
+                        <img src="f2.png" alt="Memory 2" draggable="false">
+                    </div>
+                    <div class="hanging-shadow"></div>
+                </div>
+
+                <!-- ═══ CARA GANTI FOTO HANGING 3 ═══ -->
+                <!-- Ganti src="./hang3.jpg" di bawah dengan file foto kamu -->
+                <div class="hanging-photo" data-photo="3" style="left: 60%; top: 20%;">
+                    <div class="hanging-rope"></div>
+                    <div class="hanging-frame">
+                        <img src="f3.png" alt="Memory 3" draggable="false">
+                    </div>
+                    <div class="hanging-shadow"></div>
+                </div>
+
+                <!-- ═══ CARA GANTI FOTO HANGING 4 ═══ -->
+                <!-- Ganti src="./hang4.jpg" di bawah dengan file foto kamu -->
+                <div class="hanging-photo" data-photo="4" style="left: 80%; top: 12%;">
+                    <div class="hanging-rope"></div>
+                    <div class="hanging-frame">
+                        <img src="f4.png" alt="Memory 4" draggable="false">
+                    </div>
+                    <div class="hanging-shadow"></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ═══════════════════════════════════════════════ -->
+        <!-- EXPERIENCE / TIMELINE SECTION -->
+        <!-- ═══════════════════════════════════════════════ -->
+        <section id="experience" class="experience">
+            <div class="section-header">
+                <span class="section-label">Journey</span>
+                <h2 class="section-title">Experience</h2>
+            </div>
+
+            <div class="timeline">
+                <!-- Timeline Line with glow -->
+                <div class="timeline-line">
+                    <div class="timeline-line-glow"></div>
+                </div>
+
+                <!-- Timeline Item 1 -->
+                <div class="timeline-item">
+                    <div class="timeline-dot"></div>
+                    <div class="timeline-content">
+                        <span class="timeline-date">2024 present</span>
+                        <h3 class="timeline-title">Senior Creative Developer</h3>
+                        <p class="timeline-company">Luxury Digital Agency</p>
+                        <p class="timeline-desc">
+                            Leading the creative development team for international 
+                            luxury brands. Crafting award-winning immersive web experiences 
+                            with cutting-edge technologies.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Timeline Item 2 -->
+                <div class="timeline-item">
+                    <div class="timeline-dot"></div>
+                    <div class="timeline-content">
+                        <span class="timeline-date">2021 — 2024</span>
+                        <h3 class="timeline-title">Frontend Engineer</h3>
+                        <p class="timeline-company">Tech Startup Unicorn</p>
+                        <p class="timeline-desc">
+                            Built scalable design systems and interactive data 
+                            visualizations. Led migration to modern React architecture 
+                            with 40% performance improvement.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Timeline Item 3 -->
+                <div class="timeline-item">
+                    <div class="timeline-dot"></div>
+                    <div class="timeline-content">
+                        <span class="timeline-date">2019 — 2021</span>
+                        <h3 class="timeline-title">UI/UX Designer</h3>
+                        <p class="timeline-company">Creative Studio</p>
+                        <p class="timeline-desc">
+                            Designed digital products for fintech and e-commerce clients. 
+                            Created comprehensive design systems and interactive prototypes.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Timeline Item 4 -->
+                <div class="timeline-item">
+                    <div class="timeline-dot"></div>
+                    <div class="timeline-content">
+                        <span class="timeline-date">2017 — 2019</span>
+                        <h3 class="timeline-title">Junior Developer</h3>
+                        <p class="timeline-company">Digital Agency</p>
+                        <p class="timeline-desc">
+                            Started journey building responsive websites and learning 
+                            the fundamentals of creative coding and animation.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ═══════════════════════════════════════════════ -->
+        <!-- CONTACT SECTION -->
+        <!-- ═══════════════════════════════════════════════ -->
+        <section id="contact" class="contact">
+            <div class="section-header">
+                <span class="section-label">Let's Talk</span>
+                <h2 class="section-title">Contact</h2>
+            </div>
+
+            <div class="contact-container">
+                <div class="contact-form-wrapper">
+                    <!-- Glassmorphism Contact Card -->
+                    <form id="contact-form" class="contact-form">
+                        <div class="form-group">
+                            <input type="text" id="name" class="form-input" required placeholder=" ">
+                            <label for="name" class="form-label">muhit abdu al fatah</label>
+                            <div class="form-line"></div>
+                        </div>
+
+                        <div class="form-group">
+                            <input type="email" id="email" class="form-input" required placeholder=" ">
+                            <label for="email" class="form-label">nomer wa</label>
+                            <div class="form-line"></div>
+                        </div>
+
+                        <div class="form-group">
+                            <textarea id="message" class="form-input form-textarea" required placeholder=" "></textarea>
+                            <label for="message" class="form-label">Your Message</label>
+                            <div class="form-line"></div>
+                        </div>
+
+                        <button type="submit" class="form-submit">
+                            <span class="form-submit-text">Send Message</span>
+                            <div class="form-submit-loader"></div>
+                        </button>
+                    </form>
+                </div>
+
+                <div class="contact-info">
+                    <h3 class="contact-heading">Get in touch</h3>
+                    <p class="contact-text">
+                        Have a project in mind or just want to say hello? 
+                        I'm always open to discussing new opportunities 
+                        and creative collaborations.
+                    </p>
+
+                    <div class="contact-details">
+                        <div class="contact-detail">
+                            <span class="contact-detail-label">Email</span>
+                            <a href="mailto:hello@yourname.com" class="contact-detail-value">lotemgua@gmail.com</a>
+                        </div>
+                        <div class="contact-detail">
+                            <span class="contact-detail-label">Location</span>
+                            <span class="contact-detail-value">Lombok Timur/NTB</span>
+                        </div>
+                    </div>
+
+                    <!-- ═══ CARA GANTI LINK SOSIAL MEDIA ═══ -->
+                    <!-- 1. Ganti href="#" dengan URL profil sosial media kamu -->
+                    <!-- 2. Contoh: href="https://github.com/username" -->
+                    <!-- 3. Untuk ganti icon, ganti SVG di dalam <a> -->
+                    <!-- 4. Icon sudah include: GitHub, LinkedIn, Twitter, Instagram -->
+                    <div class="social-links">
+                        <a href="#" class="social-link" aria-label="GitHub">
+                            <svg viewBox="0 0 24 24" fill="currentColor">
+                                <path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/>
+                            </svg>
+                        </a>
+                        <a href="#" class="social-link" aria-label="LinkedIn">
+                            <svg viewBox="0 0 24 24" fill="currentColor">
+                                <path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z"/>
+                            </svg>
+                        </a>
+                        <a href="#" class="social-link" aria-label="Twitter">
+                            <svg viewBox="0 0 24 24" fill="currentColor">
+                                <path d="M24 4.557c-.883.392-1.832.656-2.828.775 1.017-.609 1.798-1.574 2.165-2.724-.951.564-2.005.974-3.127 1.195-.897-.957-2.178-1.555-3.594-1.555-3.179 0-5.515 2.966-4.797 6.045-4.091-.205-7.719-2.165-10.148-5.144-1.29 2.213-.669 5.108 1.523 6.574-.806-.026-1.566-.247-2.229-.616-.054 2.281 1.581 4.415 3.949 4.89-.693.188-1.452.232-2.224.084.626 1.956 2.444 3.379 4.6 3.419-2.07 1.623-4.678 2.348-7.29 2.04 2.179 1.397 4.768 2.212 7.548 2.212 9.142 0 14.307-7.721 13.995-14.646.962-.695 1.797-1.562 2.457-2.549z"/>
+                            </svg>
+                        </a>
+                        <a href="#" class="social-link" aria-label="Instagram">
+                            <svg viewBox="0 0 24 24" fill="currentColor">
+                                <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/>
+                            </svg>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ═══════════════════════════════════════════════ -->
+        <!-- CLOSING / FOOTER SECTION -->
+        <!-- ═══════════════════════════════════════════════ -->
+        <!-- Cinematic emotional ending -->
+        <!-- ═══════════════════════════════════════════════ -->
+
+        <footer id="closing" class="closing">
+            <!-- Ambient particles -->
+            <div id="closing-particles" class="closing-particles"></div>
+
+            <!-- Moving ambient light -->
+            <div class="closing-light closing-light-1"></div>
+            <div class="closing-light closing-light-2"></div>
+
+            <div class="closing-content">
+                <h2 class="closing-title">Thank you for visiting</h2>
+                <p class="closing-subtitle">Let's create something extraordinary together</p>
+                <a href="#contact" class="closing-cta">Start a Project</a>
+            </div>
+
+            <div class="closing-footer">
+                <p class="closing-copyright"> 2026 Portfolio.dibuat oleh fatah</p>
+                <button id="back-to-top" class="back-to-top" aria-label="Back to top">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                        <path d="M18 15l-6-6-6 6"/>
+                    </svg>
+                </button>
+            </div>
+        </footer>
+
+    </main>
+
+    <!-- ═══════════════════════════════════════════════ -->
+    <!-- MOUSE TRAIL EFFECT -->
+    <!-- ═══════════════════════════════════════════════ -->
+    <div id="mouse-trail" class="mouse-trail"></div>
+
+    <!-- ═══════════════════════════════════════════════ -->
+    <!-- JAVASCRIPT FILES -->
+    <!-- ═══════════════════════════════════════════════ -->
+    <!-- Load semua file JS. Urutan penting! -->
+    <!-- ═══════════════════════════════════════════════ -->
+
+    <script src="./js/particles.js"></script>
+    <script src="./js/audio.js"></script>
+    <script src="./js/physics.js"></script>
+    <script src="./js/gallery.js"></script>
+    <script src="./js/animations.js"></script>
+    <script src="./js/main.js"></script>
+</body>
+</html>

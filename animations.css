@@ -1,0 +1,588 @@
+/* ═══════════════════════════════════════════════ */
+/* PORTFOLIO - ANIMATIONS STYLESHEET */
+/* ═══════════════════════════════════════════════ */
+/* File ini berisi animasi dan transisi website */
+/* Menggunakan GSAP + CSS animations */
+/* ═══════════════════════════════════════════════ */
+
+/* ─── GSAP SCROLL TRIGGER CLASSES ─── */
+/* Class ini ditambahkan oleh JavaScript saat element masuk viewport */
+
+.reveal-up {
+    opacity: 0;
+    transform: translateY(40px);
+}
+
+.reveal-up.active {
+    opacity: 1;
+    transform: translateY(0);
+    transition: all 0.8s var(--transition-smooth);
+}
+
+.reveal-left {
+    opacity: 0;
+    transform: translateX(-40px);
+}
+
+.reveal-left.active {
+    opacity: 1;
+    transform: translateX(0);
+    transition: all 0.8s var(--transition-smooth);
+}
+
+.reveal-right {
+    opacity: 0;
+    transform: translateX(40px);
+}
+
+.reveal-right.active {
+    opacity: 1;
+    transform: translateX(0);
+    transition: all 0.8s var(--transition-smooth);
+}
+
+.reveal-scale {
+    opacity: 0;
+    transform: scale(0.9);
+}
+
+.reveal-scale.active {
+    opacity: 1;
+    transform: scale(1);
+    transition: all 0.8s var(--transition-smooth);
+}
+
+/* Stagger delay classes */
+.stagger-1 { transition-delay: 0.1s; }
+.stagger-2 { transition-delay: 0.2s; }
+.stagger-3 { transition-delay: 0.3s; }
+.stagger-4 { transition-delay: 0.4s; }
+.stagger-5 { transition-delay: 0.5s; }
+.stagger-6 { transition-delay: 0.6s; }
+
+/* ─── INTRO TRANSITION ANIMATIONS ─── */
+
+/* Cinematic flash effect */
+.cinematic-flash {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: var(--color-white);
+    z-index: 10001;
+    pointer-events: none;
+    opacity: 0;
+}
+
+.cinematic-flash.active {
+    animation: flashEffect 1.5s var(--transition-smooth) forwards;
+}
+
+@keyframes flashEffect {
+    0% { opacity: 0; }
+    20% { opacity: 0.8; }
+    40% { opacity: 0.3; }
+    60% { opacity: 0.6; }
+    100% { opacity: 0; }
+}
+
+/* Energy pulse effect */
+.energy-pulse {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 0;
+    height: 0;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(107, 140, 174, 0.3) 0%, transparent 70%);
+    z-index: 10000;
+    pointer-events: none;
+}
+
+.energy-pulse.active {
+    animation: energyPulse 1.2s var(--transition-smooth) forwards;
+}
+
+@keyframes energyPulse {
+    0% { width: 0; height: 0; opacity: 1; }
+    50% { opacity: 0.6; }
+    100% { width: 200vmax; height: 200vmax; opacity: 0; }
+}
+
+/* Blur reveal transition */
+.blur-reveal {
+    filter: blur(20px);
+    opacity: 0;
+    transform: scale(1.1);
+    transition: all 1.5s var(--transition-smooth);
+}
+
+.blur-reveal.active {
+    filter: blur(0);
+    opacity: 1;
+    transform: scale(1);
+}
+
+/* ─── HERO ANIMATIONS ─── */
+
+/* Hero image parallax mouse reactive */
+.hero-image-wrapper {
+    transition: transform 0.3s ease-out;
+}
+
+/* Hero text stagger animation */
+.hero-greeting {
+    opacity: 0;
+    transform: translateY(20px);
+}
+
+.hero-greeting.animate {
+    animation: fadeInUp 0.8s var(--transition-smooth) forwards;
+}
+
+.hero-name {
+    opacity: 0;
+}
+
+.hero-name.animate {
+    animation: fadeInUp 1s var(--transition-smooth) 0.2s forwards;
+}
+
+.hero-typing-wrapper {
+    opacity: 0;
+}
+
+.hero-typing-wrapper.animate {
+    animation: fadeInUp 0.8s var(--transition-smooth) 0.6s forwards;
+}
+
+.hero-description {
+    opacity: 0;
+    transform: translateY(20px);
+}
+
+.hero-description.animate {
+    animation: fadeInUp 0.8s var(--transition-smooth) 0.8s forwards;
+}
+
+.hero-cta {
+    opacity: 0;
+    transform: translateY(20px);
+}
+
+.hero-cta.animate {
+    animation: fadeInUp 0.8s var(--transition-smooth) 1s forwards;
+}
+
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* ─── NAVBAR ANIMATIONS ─── */
+
+/* Navbar reveal */
+.navbar {
+    transition: opacity 0.6s, transform 0.6s, background 0.4s, padding 0.4s;
+}
+
+/* Link hover glow */
+.nav-link::after {
+    content: '';
+    position: absolute;
+    bottom: 6px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 0;
+    height: 2px;
+    background: var(--color-accent);
+    border-radius: 1px;
+    transition: width 0.4s var(--transition-bounce);
+    box-shadow: 0 0 8px var(--color-accent-glow);
+}
+
+.nav-link:hover::after,
+.nav-link.active::after {
+    width: 60%;
+}
+
+/* ─── ABOUT SECTION ANIMATIONS ─── */
+
+/* Frame line draw animation */
+.about-frame-line {
+    transition: all 1.5s var(--transition-smooth);
+}
+
+/* Stats counter animation */
+.about-stat-number {
+    display: inline-block;
+    transition: all 0.3s;
+}
+
+.about-stat-number.counting {
+    color: var(--color-accent);
+}
+
+/* ─── SKILLS SECTION ANIMATIONS ─── */
+
+/* Card entrance */
+.skill-card {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: opacity 0.6s, transform 0.6s, box-shadow 0.4s, border-color 0.4s;
+}
+
+.skill-card.visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* Progress bar fill */
+.skill-progress-bar {
+    width: 0 !important;
+    transition: width 1.5s var(--transition-smooth);
+}
+
+.skill-card.active .skill-progress-bar {
+    width: var(--progress-width) !important;
+}
+
+/* Card tilt on hover (3D effect) */
+.skill-card {
+    transform-style: preserve-3d;
+    perspective: 1000px;
+}
+
+.skill-card-inner {
+    transition: transform 0.4s var(--transition-smooth);
+}
+
+/* ─── PORTFOLIO ANIMATIONS ─── */
+
+/* Card stagger entrance */
+.portfolio-card {
+    opacity: 0;
+    transform: translateY(40px);
+    transition: opacity 0.8s, transform 0.8s var(--transition-smooth);
+}
+
+.portfolio-card.visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* Modal animations */
+.portfolio-modal-content {
+    transform: scale(0.9) translateY(20px);
+    opacity: 0;
+    transition: all 0.5s var(--transition-smooth);
+}
+
+.portfolio-modal.active .portfolio-modal-content {
+    transform: scale(1) translateY(0);
+    opacity: 1;
+}
+
+/* Lightning flash on modal open */
+.lightning-flash {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(255, 255, 255, 0.1);
+    pointer-events: none;
+    opacity: 0;
+    z-index: 2;
+}
+
+.lightning-flash.active {
+    animation: lightningFlash 0.3s ease-out;
+}
+
+@keyframes lightningFlash {
+    0% { opacity: 0; }
+    50% { opacity: 1; }
+    100% { opacity: 0; }
+}
+
+/* ─── GALLERY ANIMATIONS ─── */
+
+/* Parallax movement */
+.gallery-item {
+    will-change: transform;
+}
+
+/* Hover glow pulse */
+.gallery-item::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: radial-gradient(circle at center, rgba(107, 140, 174, 0.1) 0%, transparent 70%);
+    opacity: 0;
+    transition: opacity 0.5s;
+    pointer-events: none;
+    z-index: 1;
+}
+
+.gallery-item:hover::before {
+    opacity: 1;
+}
+
+/* ─── HANGING PHOTOS ANIMATIONS ─── */
+
+/* Swing animation (natural physics) */
+.hanging-photo {
+    will-change: transform;
+}
+
+/* Shadow movement based on swing */
+.hanging-shadow {
+    transition: all 0.3s ease-out;
+    will-change: transform, opacity;
+}
+
+/* ─── TIMELINE ANIMATIONS ─── */
+
+/* Dot pulse when active */
+.timeline-dot::after {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+    background: var(--color-accent);
+    opacity: 0;
+    animation: dotPulse 2s ease-in-out infinite;
+}
+
+@keyframes dotPulse {
+    0%, 100% { transform: translate(-50%, -50%) scale(1); opacity: 0.5; }
+    50% { transform: translate(-50%, -50%) scale(2); opacity: 0; }
+}
+
+/* ─── CONTACT FORM ANIMATIONS ─── */
+
+/* Input focus glow */
+.form-input:focus {
+    box-shadow: 0 4px 20px rgba(107, 140, 174, 0.05);
+}
+
+/* Submit button success state */
+.form-submit.success {
+    background: #4ade80;
+    color: var(--color-bg);
+    pointer-events: none;
+}
+
+.form-submit.success .form-submit-text::after {
+    content: 'Sent!';
+}
+
+/* ─── CLOSING SECTION ANIMATIONS ─── */
+
+/* Title reveal */
+.closing-title {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: all 1s var(--transition-smooth);
+}
+
+.closing-title.visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.closing-subtitle {
+    opacity: 0;
+    transform: translateY(20px);
+    transition: all 1s var(--transition-smooth) 0.2s;
+}
+
+.closing-subtitle.visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.closing-cta {
+    opacity: 0;
+    transform: translateY(20px);
+    transition: all 1s var(--transition-smooth) 0.4s;
+}
+
+.closing-cta.visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* ─── PARTICLE ANIMATIONS ─── */
+
+/* Floating particle */
+.particle {
+    position: absolute;
+    border-radius: 50%;
+    pointer-events: none;
+    will-change: transform, opacity;
+}
+
+/* ─── MOUSE TRAIL ANIMATIONS ─── */
+
+.trail-dot {
+    animation: trailFade 1s ease-out forwards;
+}
+
+@keyframes trailFade {
+    0% { opacity: 0.6; transform: scale(1); }
+    100% { opacity: 0; transform: scale(0); }
+}
+
+/* ─── SMOOTH SCROLL LENIS ─── */
+html.lenis, html.lenis body {
+    height: auto;
+}
+
+.lenis.lenis-smooth {
+    scroll-behavior: auto !important;
+}
+
+.lenis.lenis-smooth [data-lenis-prevent] {
+    overscroll-behavior: contain;
+}
+
+.lenis.lenis-stopped {
+    overflow: hidden;
+}
+
+.lenis.lenis-scrolling iframe {
+    pointer-events: none;
+}
+
+/* ─── UTILITY ANIMATIONS ─── */
+
+/* Fade in */
+@keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+/* Fade out */
+@keyframes fadeOut {
+    from { opacity: 1; }
+    to { opacity: 0; }
+}
+
+/* Scale in */
+@keyframes scaleIn {
+    from { opacity: 0; transform: scale(0.9); }
+    to { opacity: 1; transform: scale(1); }
+}
+
+/* Slide up */
+@keyframes slideUp {
+    from { opacity: 0; transform: translateY(40px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* Slide down */
+@keyframes slideDown {
+    from { opacity: 0; transform: translateY(-40px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* Slide left */
+@keyframes slideLeft {
+    from { opacity: 0; transform: translateX(40px); }
+    to { opacity: 1; transform: translateX(0); }
+}
+
+/* Slide right */
+@keyframes slideRight {
+    from { opacity: 0; transform: translateX(-40px); }
+    to { opacity: 1; transform: translateX(0); }
+}
+
+/* Glow pulse */
+@keyframes glowPulse {
+    0%, 100% { opacity: 0.5; }
+    50% { opacity: 1; }
+}
+
+/* Float animation */
+@keyframes float {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-10px); }
+}
+
+/* Shimmer effect for loading */
+@keyframes shimmer {
+    0% { background-position: -200% 0; }
+    100% { background-position: 200% 0; }
+}
+
+/* Rotate */
+@keyframes rotate {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+}
+
+/* Bounce */
+@keyframes bounce {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-10px); }
+}
+
+/* Shake */
+@keyframes shake {
+    0%, 100% { transform: translateX(0); }
+    25% { transform: translateX(-5px); }
+    75% { transform: translateX(5px); }
+}
+
+/* Blur in */
+@keyframes blurIn {
+    from { filter: blur(10px); opacity: 0; }
+    to { filter: blur(0); opacity: 1; }
+}
+
+/* Typewriter cursor */
+@keyframes typewriter {
+    from { width: 0; }
+    to { width: 100%; }
+}
+
+/* ─── SCROLLBAR HIDE DURING INTRO ─── */
+body.intro-active {
+    overflow: hidden;
+}
+
+/* ─── REDUCED MOTION ─── */
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+    }
+
+    .hero-light,
+    .intro-ambient-light,
+    .intro-fog,
+    .closing-light {
+        animation: none !important;
+    }
+}
